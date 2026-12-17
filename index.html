@@ -110,6 +110,12 @@
     }
     .timeline h3 { margin-bottom: 4px; }
     .timeline p { margin: 0; }
+    .timeline details { margin-top: 10px; }
+    .timeline summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--green); padding: 4px 0; }
+    .timeline summary:hover { color: var(--ink); }
+    .timeline details ul { margin: 8px 0 0; padding-left: 20px; }
+    .timeline details li { padding: 0 0 6px; position: static; }
+    .timeline details li::before { content: none; }
 
     /* Werte */
     .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
@@ -153,7 +159,7 @@
         </figure>
       <div class="wrap hero-text">
         <h1>Hans-Christian Müller</h1>
-        <p>Kaufmännischer Geschäftsführer mit über 15 Jahren Führungserfahrung in Finance, Controlling und operativen Funktionen in Handels- und Logistikunternehmen. Heute verbinde ich Zahlen, Menschen und KI, um Veränderung souverän umzusetzen.</p>
+        <p>Kaufmännischer Geschäftsführer mit über 15 Jahren Führungserfahrung in Finance, Controlling und operativen Funktionen in Handels- und Logistikunternehmen. Heute verbinde ich Menschen, KI und Zahlen, um Veränderung souverän umzusetzen.</p>
         <a class="button" href="#kontakt">Kontakt</a>
       </div>
     </section>
@@ -165,32 +171,79 @@
           <li>
             <p class="meta">08/2025 – heute</p>
             <h3>Weiterbildung in KI und Change-Management</h3>
-            <p>Seit 10/2026 Weiterbildung zum Certified AI Transformation Consultant, mit Schwerpunkt auf KI und Change-Management.</p>
+            <p>Weiterbildung zum Certified AI Transformation Consultant, mit Schwerpunkt auf KI und Change-Management.</p>
+            <details>
+              <summary>Beispiele</summary>
+              <ul>
+                <li>Weiterbildung seit 10/2026</li>
+                <li>Schwerpunkt: KI und Change-Management</li>
+                <li>Kurse und Projekte dazu siehe unten bei Kurse und Projekte</li>
+              </ul>
+            </details>
           </li>
           <li>
             <p class="meta">03/2019 – 07/2025</p>
             <h3>Kaufmännischer Geschäftsführer / CFO / COO, BAUR-Gruppe</h3>
-            <p>Verantwortung für Finanzen, Controlling, HR, Logistik und weitere Bereiche mit 1.300 Mitarbeitenden. Strategie und Transformation zum Online-Händler mit Digitalisierung, Kostensenkung und Kulturwandel, dazu Standortsicherung durch eine Logistik-Ausgliederung und Investitionen in Automatisierung.</p>
+            <p>Verantwortung für Finanzen, Controlling, HR, Logistik und weitere Bereiche mit 1.300 Mitarbeitenden.</p>
+            <details>
+              <summary>Beispiele</summary>
+              <ul>
+                <li>Strategie und Transformation zum Online-Händler mit Digitalisierung und Kostensenkung</li>
+                <li>Kulturwandel hin zu mehr Feedback-Kultur und Eigenverantwortung</li>
+                <li>Standortsicherung durch eine Logistik-Ausgliederung</li>
+                <li>Investitionen in Automatisierung</li>
+              </ul>
+            </details>
           </li>
           <li>
             <p class="meta">11/2015 – 02/2019</p>
             <h3>Bereichsleiter Planung &amp; Controlling, BAUR-Gruppe</h3>
-            <p>Steuerung des strategischen und operativen Controllings inklusive Beteiligungen. Business Partner der Geschäftsführung, Finanzpläne, Budgets und Forecasts, Führung eines Teams von 30 Mitarbeitenden.</p>
+            <p>Steuerung des strategischen und operativen Controllings inklusive Beteiligungen.</p>
+            <details>
+              <summary>Beispiele</summary>
+              <ul>
+                <li>Business Partner der Geschäftsführung</li>
+                <li>Finanzpläne, Budgets und Forecasts</li>
+                <li>Führung eines Teams von 30 Mitarbeitenden</li>
+              </ul>
+            </details>
           </li>
           <li>
             <p class="meta">01/2008 – 10/2015</p>
             <h3>Bereichsleiter Konzerncontrolling Beteiligungen, Otto Group</h3>
-            <p>Strategisches und finanzielles Controlling der Konzerngesellschaften in sechs Ländern. Begleitung von Investitionen, Desinvestitionen und M&amp;A-Prozessen, Handlungspläne in der Wirtschaftskrise 2009 und Strategieumsetzung bei Otto Japan.</p>
+            <p>Strategisches und finanzielles Controlling der Konzerngesellschaften in sechs Ländern.</p>
+            <details>
+              <summary>Beispiele</summary>
+              <ul>
+                <li>Begleitung von Investitionen, Desinvestitionen und M&amp;A-Prozessen</li>
+                <li>Handlungspläne in der Wirtschaftskrise 2009</li>
+                <li>Strategieumsetzung bei Otto Japan</li>
+              </ul>
+            </details>
           </li>
           <li>
             <p class="meta">06/2003 – 12/2007</p>
             <h3>Leiter Kommissionierung, Hermes Warehousing Solutions</h3>
-            <p>Steuerung eines Logistikbereichs mit rund 400 Mitarbeitenden und 7 Teamleitungen: Produktivität, Qualität und Arbeitssicherheit unter Kosten- und Geschwindigkeitszielen.</p>
+            <p>Steuerung eines Logistikbereichs mit rund 400 Mitarbeitenden und 7 Teamleitungen.</p>
+            <details>
+              <summary>Beispiele</summary>
+              <ul>
+                <li>Produktivität und Qualität</li>
+                <li>Arbeitssicherheit</li>
+                <li>Kosten- und Geschwindigkeitsziele</li>
+              </ul>
+            </details>
           </li>
           <li>
             <p class="meta">12/1999 – 05/2003</p>
             <h3>Marketing-Manager, Otto GmbH &amp; Co. KGaA</h3>
-            <p>Steuerung der Angebotsträger im Katalog nach Umsatz und Kosten. Aufbau eines datenbankgestützten Systems für Kostenabrechnung, Planung und Information.</p>
+            <p>Steuerung der Angebotsträger im Katalog nach Umsatz und Kosten.</p>
+            <details>
+              <summary>Beispiele</summary>
+              <ul>
+                <li>Aufbau eines datenbankgestützten Systems für Kostenabrechnung, Planung und Information</li>
+              </ul>
+            </details>
           </li>
         </ol>
       </div>
