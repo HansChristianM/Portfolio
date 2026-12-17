@@ -1,0 +1,11 @@
+.env
+node_modules/
+Thumbs.db
+.DS_Store
+
+# Persönliche Unterlagen, nicht veröffentlichen
+*.pdf
+*.png
+
+# Private Quellen (nur zum Lesen für Claude, nie veröffentlichen)
+privat/
