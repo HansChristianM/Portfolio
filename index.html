@@ -163,6 +163,28 @@
     .chat-form button { border: 0; background: var(--ink); color: #fff; font: 700 14px Arial, Helvetica, sans-serif; letter-spacing: .04em; text-transform: uppercase; padding: 0 18px; cursor: pointer; }
     .chat-form button:hover { background: var(--green); }
     .chat-form button:disabled { background: var(--muted); cursor: wait; }
+
+    /* Kontaktformular */
+    .contact-form { max-width: 720px; margin: 32px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+    .contact-form h3 { margin-bottom: 12px; }
+    .contact-form label { display: block; font-size: 15px; font-weight: 700; margin: 0 0 14px; }
+    .contact-form input, .contact-form textarea {
+      display: block; width: 100%; margin-top: 6px; padding: 12px 14px;
+      font: 16px Arial, Helvetica, sans-serif; color: var(--ink); background: var(--paper);
+      border: 1px solid var(--ink); border-radius: 0;
+    }
+    .contact-form textarea { min-height: 140px; resize: vertical; }
+    .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+    .contact-form .hp { position: absolute; left: -10000px; }
+    .contact-form .hint { font-size: 14px; color: var(--muted); margin: 0 0 16px; }
+    .contact-form button {
+      background: var(--ink); color: #fff; border: 0; border-radius: 0; cursor: pointer;
+      font: 700 15px/1 Arial, Helvetica, sans-serif; letter-spacing: .04em; text-transform: uppercase; padding: 16px 24px;
+    }
+    .contact-form button:hover { background: var(--green); }
+    .contact-form button:disabled { background: var(--muted); cursor: wait; }
+    .form-status { margin: 16px 0 0; font-weight: 700; }
+    .form-status.err { color: #8a1f1f; }
   </style>
 </head>
 <body>
@@ -404,6 +426,25 @@
           <a class="button" href="mailto:hch413599@gmail.com?subject=Projektanfrage">Projekt anfragen</a>
         </div>
         <p class="meta">E-Mail: <a href="mailto:hch413599@gmail.com">hch413599@gmail.com</a></p>
+
+        <form class="contact-form" id="contact-form" action="#" novalidate>
+          <h3>Oder schreiben Sie hier direkt</h3>
+          <label>Name
+            <input name="name" type="text" autocomplete="name" maxlength="100" required>
+          </label>
+          <label>E-Mail
+            <input name="email" type="email" autocomplete="email" maxlength="150" required>
+          </label>
+          <label>Nachricht
+            <textarea name="nachricht" maxlength="2000" required></textarea>
+          </label>
+          <label class="hp" aria-hidden="true">Bitte leer lassen
+            <input name="website" type="text" tabindex="-1" autocomplete="off">
+          </label>
+          <p class="hint">Mit dem Absenden werden Ihre Angaben an mich übermittelt und zur Beantwortung gespeichert. Näheres in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+          <button type="submit" id="contact-send">Nachricht senden</button>
+          <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
@@ -499,6 +540,35 @@
           send.disabled = false;
           log.scrollTop = log.scrollHeight;
           input.focus();
+        });
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var form = document.getElementById("contact-form");
+      var btn = document.getElementById("contact-send");
+      var status = document.getElementById("contact-status");
+      var URL = "https://ki-bta.app.n8n.cloud/webhook/kontakt";
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        status.className = "form-status";
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        if (form.elements.website.value) { form.innerHTML = "<p class=\"form-status\">Danke! Ich melde mich.</p>"; return; }
+        btn.disabled = true;
+        status.textContent = "Wird gesendet …";
+        var data = new FormData();
+        data.append("name", form.elements.name.value.trim());
+        data.append("email", form.elements.email.value.trim());
+        data.append("nachricht", form.elements.nachricht.value.trim());
+        fetch(URL, { method: "POST", body: data }).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          form.innerHTML = "<p class=\"form-status\">Danke! Ich melde mich.</p>";
+        }).catch(function () {
+          btn.disabled = false;
+          status.className = "form-status err";
+          status.textContent = "Das hat nicht geklappt. Bitte schreiben Sie mir per E-Mail.";
         });
       });
     })();
