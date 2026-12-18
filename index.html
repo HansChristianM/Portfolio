@@ -132,6 +132,37 @@
       section.rubrik { padding: 72px 0; }
       .card.wide { grid-column: span 2; }
     }
+
+    /* Chat-Assistent */
+    .chat-toggle {
+      position: fixed; right: 20px; bottom: 20px; z-index: 50;
+      background: var(--ink); color: #fff; border: 0; border-radius: 0;
+      font: 700 15px/1 Arial, Helvetica, sans-serif; letter-spacing: .04em; text-transform: uppercase;
+      padding: 16px 20px; cursor: pointer;
+    }
+    .chat-toggle:hover { background: var(--green); }
+    .chat-panel {
+      position: fixed; right: 20px; bottom: 20px; z-index: 60;
+      width: 380px; max-width: calc(100vw - 40px); height: 560px; max-height: calc(100vh - 40px);
+      background: var(--paper); border: 2px solid var(--ink);
+      display: none; flex-direction: column;
+    }
+    .chat-panel.open { display: flex; }
+    .chat-head { display: flex; justify-content: space-between; align-items: center; background: var(--ink); color: #fff; padding: 12px 16px; }
+    .chat-head strong { font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+    .chat-close { background: none; border: 0; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; padding: 0 4px; }
+    .chat-note { margin: 0; padding: 10px 16px; font-size: 13px; line-height: 1.4; color: var(--muted); background: var(--pale); border-bottom: 1px solid var(--line); }
+    .chat-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .chat-msg { max-width: 85%; padding: 10px 12px; font-size: 15px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .chat-msg.bot { align-self: flex-start; background: var(--pale); border-left: 3px solid var(--green); }
+    .chat-msg.me { align-self: flex-end; background: var(--ink); color: #fff; }
+    .chat-msg.err { align-self: flex-start; color: #8a1f1f; border-left: 3px solid #8a1f1f; background: var(--paper); }
+    .chat-form { display: flex; border-top: 1px solid var(--line); }
+    .chat-form input { flex: 1; min-width: 0; border: 0; padding: 14px 16px; font: 16px Arial, Helvetica, sans-serif; color: var(--ink); background: var(--paper); }
+    .chat-form input:focus { outline: 2px solid var(--green); outline-offset: -2px; }
+    .chat-form button { border: 0; background: var(--ink); color: #fff; font: 700 14px Arial, Helvetica, sans-serif; letter-spacing: .04em; text-transform: uppercase; padding: 0 18px; cursor: pointer; }
+    .chat-form button:hover { background: var(--green); }
+    .chat-form button:disabled { background: var(--muted); cursor: wait; }
   </style>
 </head>
 <body>
@@ -382,6 +413,96 @@
       <p>Hans-Christian Müller · 2026 · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
     </div>
   </footer>
+
+  <button class="chat-toggle" id="chat-toggle" type="button" aria-controls="chat-panel" aria-expanded="false">Fragen? Assistent</button>
+  <div class="chat-panel" id="chat-panel" role="dialog" aria-label="KI-Assistent">
+    <div class="chat-head"><strong>KI-Assistent</strong><button class="chat-close" id="chat-close" type="button" aria-label="Chat schließen">&times;</button></div>
+    <p class="chat-note">Dieser Assistent ist eine KI und kann sich irren. Ihre Eingaben werden zur Beantwortung an den Dienst n8n Cloud übertragen. Bitte keine persönlichen oder vertraulichen Daten eingeben. <a href="datenschutz.html">Datenschutz</a></p>
+    <div class="chat-log" id="chat-log" aria-live="polite"></div>
+    <form class="chat-form" id="chat-form">
+      <input id="chat-input" type="text" autocomplete="off" maxlength="500" placeholder="Ihre Frage …" aria-label="Ihre Frage">
+      <button type="submit" id="chat-send">Senden</button>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      var URL = "https://ki-bta.app.n8n.cloud/webhook/dbfe9a3c-1c76-4803-915d-71ab28891de5/chat";
+      var toggle = document.getElementById("chat-toggle");
+      var panel = document.getElementById("chat-panel");
+      var closeBtn = document.getElementById("chat-close");
+      var log = document.getElementById("chat-log");
+      var form = document.getElementById("chat-form");
+      var input = document.getElementById("chat-input");
+      var send = document.getElementById("chat-send");
+      var session = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random();
+      var greeted = false;
+
+      function fill(el, text) {
+        el.textContent = "";
+        text.split(/\*\*(.+?)\*\*/g).forEach(function (part, i) {
+          if (!part) return;
+          if (i % 2) { var b = document.createElement("strong"); b.textContent = part; el.appendChild(b); }
+          else el.appendChild(document.createTextNode(part));
+        });
+      }
+      function add(text, cls) {
+        var d = document.createElement("div");
+        d.className = "chat-msg " + cls;
+        fill(d, text);
+        log.appendChild(d);
+        log.scrollTop = log.scrollHeight;
+        return d;
+      }
+      function open() {
+        panel.classList.add("open");
+        toggle.style.display = "none";
+        toggle.setAttribute("aria-expanded", "true");
+        if (!greeted) { add("Guten Tag! Fragen Sie mich zu Werdegang, Kursen, Projekten oder Kontaktmöglichkeiten von Hans-Christian Müller.", "bot"); greeted = true; }
+        input.focus();
+      }
+      function close() {
+        panel.classList.remove("open");
+        toggle.style.display = "";
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+      toggle.addEventListener("click", open);
+      closeBtn.addEventListener("click", close);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("open")) close(); });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var text = input.value.trim();
+        if (!text) return;
+        add(text, "me");
+        input.value = "";
+        send.disabled = true;
+        var wait = add("…", "bot");
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, 60000);
+        fetch(URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "sendMessage", sessionId: session, chatInput: text }),
+          signal: ctrl.signal
+        }).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        }).then(function (data) {
+          fill(wait, String(data.text || data.output || "Dazu habe ich leider keine Antwort."));
+        }).catch(function () {
+          wait.className = "chat-msg err";
+          wait.textContent = "Der Assistent ist gerade nicht erreichbar. Bitte schreiben Sie mir eine E-Mail.";
+        }).then(function () {
+          clearTimeout(timer);
+          send.disabled = false;
+          log.scrollTop = log.scrollHeight;
+          input.focus();
+        });
+      });
+    })();
+  </script>
 
 </body>
 </html>
